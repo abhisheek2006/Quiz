@@ -1,0 +1,21 @@
+# Precast Champion Quiz
+
+A responsive iOS inspired browser quiz and Rust terminal game. The question bank has six sets of seven questions. Each play randomly assigns one complete set, then shuffles its question order and answer choices.
+
+## Run the Rust version
+
+Open a terminal in this folder and run:
+
+```sh
+cargo run
+```
+
+## Open the browser version
+
+Open `web/index.html` in a browser. No server or package installation is needed.
+
+The browser celebrates scores of 5/7 or higher with animated confetti and party poppers. Qualifying names and scores are saved in that browser on that device. The score uses faces from 😭 through 🥳.
+
+On a laptop, press Fn + F11 to toggle the browser's native full-screen mode. On iPhone or iPad, use Safari Share > Add to Home Screen for an app-like full-screen launch.
+
+Each question has a 50-second timer. If time runs out, the answer is marked incorrect, the correct choice is revealed, and the player can continue.

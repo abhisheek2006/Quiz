@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="A quick, friendly precast concrete quiz challenge.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Precast Champion">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Precast Champion — Quick Quiz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div id="celebration-layer" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#welcome" aria-label="Precast Champion home">
+        <span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Precast <b>Champion</b></span>
+      </a>
+      <div class="top-chip"><span></span> QUICK QUIZ</div>
+    </header>
+
+    <main id="app">
+      <section class="welcome view" id="welcome">
+        <div class="welcome-copy">
+          <div class="eyebrow"><span class="sparkle">✳</span> THE CONSTRUCTION CHALLENGE</div>
+          <h1>Are you a<br><span>precast champion?</span></h1>
+          <p class="intro-text">Six topic sets. Seven questions each. Your set is picked at random, with questions and answers shuffled every game. How many can you get right?</p>
+          <form id="start-form" class="start-form">
+            <label for="player-name">WHAT SHOULD WE CALL YOU? <span>OPTIONAL</span></label>
+            <div class="start-row">
+              <input id="player-name" maxlength="28" placeholder="Your name" autocomplete="given-name">
+              <button class="primary-button" type="submit">Let’s play <span>→</span></button>
+            </div>
+          </form>
+          <div class="welcome-meta"><span class="meta-icon">◷</span> 50 SECONDS PER QUESTION <i>·</i> 1 OF 6 RANDOM SETS <i>·</i> 7 QUESTIONS</div>
+        </div>
+        <div class="welcome-card" aria-label="Seven questions. One random set. A chance to be a champion.">
+          <div class="card-glow"></div>
+          <div class="badge-star">✳</div>
+          <div class="welcome-card-top">YOUR NEXT MINI CHALLENGE</div>
+          <div class="stack-illustration" aria-hidden="true"><div class="stack-piece piece-back"></div><div class="stack-piece piece-middle"></div><div class="stack-piece piece-front"><i></i><i></i><i></i></div><div class="stack-spark">✦</div></div>
+          <div class="welcome-card-bottom"><div><b>07</b><span>questions</span></div><div class="card-separator"></div><div><b>01</b><span>random set</span></div><div class="card-arrow">↗</div></div>
+        </div>
+      </section>
+
+      <section class="quiz view hidden" id="quiz" aria-live="polite">
+        <div class="quiz-header">
+          <button class="back-button" id="quit-button" type="button" aria-label="Return to start">‹</button>
+          <div class="quiz-heading"><span class="set-kicker" id="set-number">SET 1 OF 6</span><h1 id="set-title">Precast Basics</h1></div>
+          <div class="score-pill"><span>★</span> <b id="score-side">0</b><small>/7</small></div>
+        </div>
+        <div class="quiz-subtitle" id="set-tagline"></div>
+        <div class="progress-wrap"><div class="progress-copy"><span>YOUR PROGRESS</span><div class="progress-right"><b><span id="question-current">1</span> <i>of</i> 7</b><div class="timer-pill" id="timer-pill" aria-label="Time remaining"><span class="timer-ring" aria-hidden="true"></span><b><span id="timer">50</span><small>s</small></b></div></div></div><div class="progress-track"><div id="progress-fill"></div></div></div>
+        <article class="question-card">
+          <div class="question-label">QUESTION <span id="question-number">01</span></div>
+          <h2 id="question-text"></h2>
+          <div class="answer-list" id="answer-list"></div>
+          <div class="answer-bottom"><span id="feedback" class="feedback" role="status">Choose your answer</span><button id="next-button" class="next-button" type="button" disabled>Continue <span>→</span></button></div>
+        </article>
+        <p class="quiz-footnote">A little knowledge goes a long way <span>✳</span></p>
+      </section>
+
+      <section class="result view hidden" id="result">
+        <div class="result-copy"><div class="result-label"><span>✳</span> SET COMPLETE</div><div class="result-face" id="result-face" aria-label="Your score emoji">🙂</div><h1 id="result-title">Nice work.</h1><p id="result-message"></p><p class="record-note" id="record-note"></p><button id="restart-button" class="primary-button" type="button">Play again <span>↻</span></button></div>
+        <div class="score-card"><div class="score-card-top"><div><div class="score-card-label">YOUR SCORE</div><div class="score-big"><span id="score-final">0</span><i>/7</i></div></div><div class="score-medal">✳</div></div><div class="score-rule"></div><div class="score-percent"><span>ACCURACY</span><b id="accuracy">0%</b></div><div class="score-rounds" id="score-rounds"></div><div class="record-heading">RECENT QUALIFYING SCORES <span>5+ RIGHT</span></div><div class="record-list" id="record-list"></div></div>
+      </section>
+    </main>
+    <footer class="footer"><span>MADE FOR CURIOUS BUILDERS</span><span>YOU’VE GOT THIS <b>✳</b></span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

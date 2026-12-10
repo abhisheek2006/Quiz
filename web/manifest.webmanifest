@@ -1,0 +1,18 @@
+{
+  "name": "Precast Champion Quiz",
+  "short_name": "Precast Quiz",
+  "description": "A quick precast concrete quiz challenge.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
