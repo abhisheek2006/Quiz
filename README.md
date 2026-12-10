@@ -14,6 +14,10 @@ cargo run
 
 Open `web/index.html` in a browser. No server or package installation is needed.
 
+## Deploy to Vercel
+
+The root `vercel.json` publishes the `web` folder as a static site and skips a build step. Import the repository into Vercel, or run `npx vercel` from the repository root and follow the prompts. Use `npx vercel --prod` for a production deployment.
+
 The browser celebrates scores of 5/7 or higher with animated confetti and party poppers. Qualifying names and scores are saved in that browser on that device. The score uses faces from 😭 through 🥳.
 
 On a laptop, press Fn + F11 to toggle the browser's native full-screen mode. On iPhone or iPad, use Safari Share > Add to Home Screen for an app-like full-screen launch.
