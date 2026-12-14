@@ -8,8 +8,8 @@ const sets = [
       ["Which is a major advantage of precast construction?", ["More construction waste", "Longer construction time", "Faster construction", "More labour requirement"], 2],
       ["Can precast concrete panels be used for boundary walls?", ["No", "Yes", "Only indoors", "Only underwater"], 1],
       ["Where are precast products generally manufactured?", ["In a factory or casting yard", "Only on roads", "Inside offices", "Underwater"], 0],
-      ["What is the purpose of reinforcement in RCC products?", ["To change the colour", "To increase weight only", "To improve tensile resistance", "To make concrete softer"], 2],
-      ["Can precast concrete products be made in different designs?", ["No", "Yes", "Only in square shapes", "Only in round shapes"], 1],
+      ["If a concrete member is under tension, how does steel reinforcement help?", ["It makes the concrete softer", "It improves the member’s resistance to tension", "It changes the concrete colour", "It replaces the cement"], 1],
+      ["A project needs many identical wall panels and less work at the site. Why might precast suit it?", ["Panels can be produced repeatedly in moulds, then installed at the site", "Every panel must be shaped by hand at the site", "Precast removes the need for foundations", "Precast panels do not need to be transported"], 0],
     ],
   },
   {
@@ -22,7 +22,7 @@ const sets = [
       ["Which of these can be made using precast concrete?", ["Boundary walls", "Sheds", "Toilet blocks", "All of the above"], 3],
       ["What is a mould used for in precast manufacturing?", ["To transport concrete", "To give concrete its required shape", "To paint concrete", "To break concrete"], 1],
       ["What does M20 indicate in concrete?", ["A concrete grade", "A type of cement bag", "A machine model", "A wall design"], 0],
-      ["Which method is commonly used to compact concrete in precast production?", ["Painting", "Heating", "Vibration", "Freezing"], 2],
+      ["A new precast unit has many small voids on its surface after the mould is removed. Which production step should be reviewed first?", ["Concrete compaction during casting", "The paint colour", "The delivery route", "The office lighting"], 0],
     ],
   },
   {
@@ -35,7 +35,7 @@ const sets = [
       ["What is a boundary wall mainly used for?", ["Cooking food", "Protecting and enclosing a property", "Storing water", "Generating electricity"], 1],
       ["Which of these can help make construction more time-efficient?", ["Delaying material supply", "Repeatedly changing designs", "Using ready-manufactured precast components", "Avoiding planning"], 2],
       ["What is the main purpose of a concrete vibrator?", ["To remove air voids and compact concrete", "To dry concrete instantly", "To paint the surface", "To cut reinforcement"], 0],
-      ["Which factor should a customer consider before choosing a boundary wall?", ["Cost", "Quality", "Installation time", "All of the above"], 3],
+      ["A boundary wall must meet a budget, last well, and be installed on schedule. What is the best way to compare proposals?", ["Choose only the lowest initial price", "Compare quality, total cost, and installation time against the project needs", "Choose only the tallest wall", "Ignore the installation schedule"], 1],
     ],
   },
   {
@@ -46,9 +46,9 @@ const sets = [
       ["What is a common precast solution for carrying storm water?", ["Concrete drainage channel", "Timber shelf", "Glass panel", "Plastic chair"], 0],
       ["What is a main use of a precast boundary wall panel?", ["Enclosing a property", "Heating a room", "Filtering drinking water", "Supporting a mobile phone"], 0],
       ["When are precast components usually installed at the project site?", ["After they are cast and ready for delivery", "Before they are designed", "While still being mixed", "Before the mould is made"], 0],
-      ["Which precast product provides access to an underground inspection chamber?", ["Manhole cover", "Roof tile", "Window frame", "Door handle"], 0],
-      ["Which is an example of a larger precast building component?", ["Toilet block", "Paper carton", "Fabric roll", "Plastic bottle"], 0],
-      ["Can precast concrete be used in drainage systems?", ["Yes, for products such as pipes and channels", "No, concrete cannot be used near water", "Only for indoor walls", "Only during dry weather"], 0],
+      ["Which component can be precast for use in a building?", ["Stair flight", "Paper carton", "Fabric roll", "Plastic bottle"], 0],
+      ["A site needs a prefabricated sanitation facility delivered ready to place. Which product fits best?", ["Precast toilet block", "Loose sand pile", "Glass window", "Wooden shelf"], 0],
+      ["A drainage route needs to carry water and provide an inspection point. Which precast combination best fits?", ["Drainage channel or pipe with an inspection chamber and cover", "Boundary panel with a roof tile", "Stair flight with a window frame", "Wall panel with a door handle"], 0],
     ],
   },
   {
@@ -61,7 +61,7 @@ const sets = [
       ["Why is concrete kept moist during curing?", ["To support proper strength development", "To make it set instantly", "To remove the aggregates", "To soften the reinforcement"], 0],
       ["What does a mould control during precast production?", ["The shape and dimensions of the component", "The weather outside", "The truck speed", "The colour of the crane"], 0],
       ["When should a precast component be checked against its requirements?", ["During production and before dispatch", "Only after the project is finished", "Never, if it looks smooth", "Only when it rains"], 0],
-      ["Why does reinforcement need to be placed as specified?", ["So it is in the intended position within the concrete", "So the concrete changes colour", "So the mould can be skipped", "So curing is unnecessary"], 0],
+      ["A reinforced precast member cracks under load even though its outside dimensions are correct. Which check is most relevant?", ["Check reinforcement size and position against the approved design", "Check only the surface colour", "Check the truck’s fuel level", "Check the mould’s paint brand"], 0],
     ],
   },
   {
@@ -74,7 +74,7 @@ const sets = [
       ["Why coordinate delivery timing with installation planning?", ["To have components ready when the site can receive them", "To leave components blocking the access road", "To avoid checking the delivery", "To send the wrong components first"], 0],
       ["What should be checked before installing a precast wall panel?", ["That its foundation and support points are ready", "That the lawn has been watered", "That the component is repainted", "That the crane is moved away"], 0],
       ["Why follow the approved connection details when joining precast units?", ["To assemble the units as designed", "To make each joint different", "To avoid using the drawings", "To reduce the panel dimensions"], 0],
-      ["What is a benefit of coordinating design, production, delivery, and installation?", ["A smoother and more efficient construction process", "More unplanned site work", "Extra handling for every component", "Less communication between teams"], 0],
+      ["Panels arrive before the foundation and crew are ready. What is the safest next step?", ["Store them in a planned safe area and schedule lifting after site readiness is confirmed", "Lift them onto an unfinished foundation", "Leave them across the site access road", "Ask workers to stand beneath the suspended panels"], 0],
     ],
   },
 ];
@@ -83,7 +83,7 @@ const letters = ["A", "B", "C", "D"];
 const recordKey = "precast-quiz-qualifying-scores";
 const $ = id => document.getElementById(id);
 
-let setIndex = 0, questionIndex = 0, score = 0, selected = null, locked = false, player = "", answers = [], timerSeconds = 50, timerInterval = null;
+let setIndex = 0, questionIndex = 0, score = 0, selected = null, locked = false, player = "", answers = [], currentQuestions = [], timerSeconds = 50, timerInterval = null;
 
 function stopTimer() {
   if (timerInterval !== null) window.clearInterval(timerInterval);
@@ -100,19 +100,23 @@ function expireQuestion() {
   if (locked) return;
   locked = true;
   stopTimer();
-  const correct = sets[setIndex].questions[questionIndex][2];
+  answers[questionIndex] = null;
+  const correct = currentQuestions[questionIndex][2];
   $("answer-list").querySelectorAll(".answer-option").forEach((button, i) => {
     button.disabled = true;
     if (i === correct) button.classList.add("correct");
   });
   $("feedback").textContent = `Time is up. The correct answer is ${letters[correct]}.`;
   $("feedback").className = "feedback bad";
+  score = calculateScore();
+  $("score-side").textContent = score;
   $("next-button").disabled = false;
 }
 
 function showView(id) {
   document.querySelectorAll(".view").forEach(view => view.classList.add("hidden"));
   $(id).classList.remove("hidden");
+  document.body.classList.toggle("quiz-active", id === "quiz");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -124,16 +128,59 @@ function shuffle(items) {
   return items;
 }
 
+function calculateScore() {
+  return currentQuestions.reduce((total, question, index) => total + (answers[index] === question[2] ? 1 : 0), 0);
+}
+
+function initializePhotoShuffle() {
+  const photos = [...document.querySelectorAll(".product-gallery .project-photo")];
+  if (photos.length <= 3) return;
+
+  const deck = shuffle([...photos]);
+  const visible = deck.splice(0, 3);
+  const slots = ["board-slot-1", "board-slot-2", "board-slot-3"];
+  let nextSlot = 0;
+
+  photos.forEach(photo => { photo.hidden = true; });
+  visible.forEach((photo, index) => {
+    photo.hidden = false;
+    photo.classList.add(slots[index], "is-visible");
+  });
+
+  window.setInterval(() => {
+    const slot = nextSlot;
+    nextSlot = (nextSlot + 1) % visible.length;
+    const leaving = visible[slot];
+    const entering = deck.shift();
+
+    leaving.classList.remove("is-visible");
+    leaving.classList.add("is-leaving");
+    entering.hidden = false;
+    entering.classList.add(slots[slot], "is-visible");
+    void entering.offsetWidth;
+    entering.classList.add("board-entering");
+    visible[slot] = entering;
+    deck.push(leaving);
+
+    window.setTimeout(() => {
+      leaving.hidden = true;
+      leaving.classList.remove(slots[slot], "is-leaving");
+    }, 430);
+    window.setTimeout(() => entering.classList.remove("board-entering"), 700);
+  }, 3600);
+}
+
 function startGame() {
   stopTimer();
   setIndex = Math.floor(Math.random() * sets.length);
-  sets[setIndex].questions = shuffle(sets[setIndex].questions.map(([prompt, options, answer]) => {
+  currentQuestions = shuffle(sets[setIndex].questions.map(([prompt, options, answer], originalIndex) => {
     const choices = shuffle(options.map((text, originalIndex) => ({ text, correct: originalIndex === answer })));
-    return [prompt, choices.map(choice => choice.text), choices.findIndex(choice => choice.correct)];
+    const difficulty = originalIndex < 5 ? "EASY" : originalIndex === 5 ? "MEDIUM" : "HARD";
+    return [prompt, choices.map(choice => choice.text), choices.findIndex(choice => choice.correct), difficulty];
   }));
   questionIndex = 0;
   score = 0;
-  answers = [];
+  answers = Array(currentQuestions.length).fill(null);
   $("set-number").textContent = `SET ${setIndex + 1} OF ${sets.length}`;
   $("set-title").textContent = sets[setIndex].title;
   $("set-tagline").textContent = sets[setIndex].tagline;
@@ -148,9 +195,13 @@ function renderQuestion() {
   locked = false;
   timerSeconds = 50;
   updateTimerDisplay();
-  const [prompt, choices] = sets[setIndex].questions[questionIndex];
+  const [prompt, choices, , difficulty] = currentQuestions[questionIndex];
   $("question-current").textContent = questionIndex + 1;
   $("question-number").textContent = String(questionIndex + 1).padStart(2, "0");
+  const difficultyTag = $("question-difficulty");
+  difficultyTag.textContent = difficulty;
+  difficultyTag.className = `difficulty-tag ${difficulty.toLowerCase()}`;
+  difficultyTag.hidden = difficulty === "HARD";
   $("question-text").textContent = prompt;
   $("progress-fill").style.width = `${questionIndex / 7 * 100}%`;
   $("feedback").className = "feedback";
@@ -171,15 +222,16 @@ function choose(choice) {
   selected = choice;
   locked = true;
   stopTimer();
-  const correct = sets[setIndex].questions[questionIndex][2];
+  const correct = currentQuestions[questionIndex][2];
+  answers[questionIndex] = choice;
   const buttons = [...$("answer-list").querySelectorAll(".answer-option")];
   buttons.forEach((button, i) => {
     button.disabled = true;
     if (i === correct) button.classList.add("correct");
     else if (i === selected) button.classList.add("wrong");
   });
+  score = calculateScore();
   if (choice === correct) {
-    score++;
     $("feedback").textContent = "That’s right — nice one.";
     $("feedback").classList.add("good");
   } else {
@@ -192,14 +244,27 @@ function choose(choice) {
 
 function finishGame() {
   stopTimer();
+  score = calculateScore();
+  $("score-side").textContent = score;
   showView("result");
+  $("certificate-section").classList.toggle("hidden", score < 3);
+  const completedAt = new Date();
+  const certificateDate = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "long", year: "numeric" }).format(completedAt);
+  $("certificate-name").textContent = player || "Quiz Participant";
+  $("certificate-marks").textContent = `${score} / 7`;
+  $("certificate-date").textContent = certificateDate;
+  $("record-note").hidden = sets[setIndex].title === "Site Safety & Planning";
   const faces = ["😭", "😞", "😟", "😕", "🙂", "😄", "🤩", "🥳"];
   $("result-face").textContent = faces[score];
   $("result-face").setAttribute("aria-label", `${faces[score]} for ${score} correct answers`);
   $("score-final").textContent = score;
   $("accuracy").textContent = `${Math.round(score / 7 * 100)}%`;
-  $("result-title").textContent = score === 7 ? "Perfect score." : score >= 5 ? "You’re a champion." : score >= 3 ? "Great effort." : "Keep building.";
-  $("result-message").textContent = `${player ? `${player}, you` : "You"} got ${score} out of 7 right in ${sets[setIndex].title}.`;
+  $("result-title").textContent = score === 0 ? "Better luck next time." : score === 7 ? "Perfect score." : score >= 5 ? "You’re a champion." : score >= 3 ? "Great effort." : "Keep building.";
+  $("result-message").textContent = score === 0
+    ? "Better luck next time! Give it another try."
+    : score < 3
+      ? `${player ? `${player}, you` : "You"} got ${score} out of 7 right. Get 3 or more to earn your certificate.`
+      : `${player ? `${player}, you` : "You"} got ${score} out of 7 right in ${sets[setIndex].title}.`;
   $("score-rounds").innerHTML = `<div class="score-round"><span>${sets[setIndex].title}</span><b>${score} / 7</b></div>`;
 
   let records = [];
@@ -217,15 +282,6 @@ function finishGame() {
     $("record-note").classList.remove("qualified");
     clearCelebration();
   }
-  $("record-list").innerHTML = records.length
-    ? records.slice(0, 5).map(record => `<div class="saved-record"><span>${escapeText(record.name)} <small>${escapeText(record.set || "Precast quiz")} · ${escapeText(record.date || "")}</small></span><b>${record.score}/${record.total || 7}</b></div>`).join("")
-    : '<div class="no-records">Scores of 5/7 or better appear here.</div>';
-}
-
-function escapeText(value) {
-  const node = document.createElement("span");
-  node.textContent = String(value);
-  return node.innerHTML;
 }
 
 function clearCelebration() { $("celebration-layer").replaceChildren(); }
@@ -241,17 +297,19 @@ function celebrate() {
   rightPopper.className = "party-popper popper-right";
   rightPopper.textContent = "🎊";
   layer.append(leftPopper, rightPopper);
-  const colors = ["#ff9f0a", "#30c759", "#0a84ff", "#ff375f", "#bf5af2", "#ffd60a"];
-  for (let i = 0; i < 72; i++) {
+  const colors = ["#f36a24", "#ffbf22", "#233f88", "#168d79", "#ff8d61", "#f9d977"];
+  for (let i = 0; i < 132; i++) {
     const piece = document.createElement("i");
     piece.className = "confetti-piece";
     piece.style.setProperty("--x", `${Math.random() * 100}vw`);
     piece.style.setProperty("--drift", `${(Math.random() - .5) * 260}px`);
-    piece.style.setProperty("--delay", `${Math.random() * .75}s`);
-    piece.style.setProperty("--duration", `${2.2 + Math.random() * 2.3}s`);
+    piece.style.setProperty("--delay", `${Math.random() * 1.15}s`);
+    piece.style.setProperty("--duration", `${2.8 + Math.random() * 2.8}s`);
     piece.style.setProperty("--piece-color", colors[i % colors.length]);
     piece.style.setProperty("--rotation", `${Math.random() * 700 - 350}deg`);
-    piece.classList.toggle("round", i % 3 === 0);
+    piece.classList.toggle("round", i % 5 === 0);
+    piece.classList.toggle("wide", i % 4 === 0);
+    piece.classList.toggle("diamond", i % 7 === 0);
     layer.append(piece);
   }
   window.setTimeout(clearCelebration, 5500);
@@ -262,8 +320,8 @@ $("start-form").addEventListener("submit", event => {
   player = $("player-name").value.trim();
   startGame();
 });
+initializePhotoShuffle();
 $("next-button").addEventListener("click", () => {
-  answers[questionIndex] = selected;
   if (questionIndex === 6) finishGame();
   else { questionIndex++; renderQuestion(); }
 });

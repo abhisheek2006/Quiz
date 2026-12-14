@@ -1,6 +1,6 @@
 # Precast Champion Quiz
 
-A responsive iOS inspired browser quiz and Rust terminal game. The question bank has six sets of seven questions. Each play randomly assigns one complete set, then shuffles its question order and answer choices.
+A responsive browser quiz and Rust terminal game styled to match the supplied Busan Precast logo. The welcome card features the supplied precast toilet block, boundary wall, and home project photos. The question bank has six sets of seven questions. Every set contains five easy, one medium, and one hard question. Each play randomly assigns one complete set, then shuffles its question order and answer choices; the difficulty label stays attached to its question.
 
 ## Run the Rust version
 

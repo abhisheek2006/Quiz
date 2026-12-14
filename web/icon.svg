@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1687ff"/><stop offset="1" stop-color="#0060df"/></linearGradient></defs>
-  <rect width="192" height="192" rx="48" fill="url(#g)"/>
-  <g fill="#fff"><rect x="42" y="100" width="24" height="48" rx="9"/><rect x="84" y="70" width="24" height="78" rx="9"/><rect x="126" y="44" width="24" height="104" rx="9"/></g>
+  <rect width="192" height="192" rx="46" fill="#233f88"/>
+  <g fill="#f36a24">
+    <rect x="25" y="34" width="42" height="24" rx="7"/><rect x="72" y="28" width="42" height="24" rx="7"/><rect x="25" y="63" width="42" height="24" rx="7"/><rect x="72" y="57" width="42" height="24" rx="7"/><rect x="25" y="92" width="42" height="24" rx="7"/><rect x="72" y="86" width="42" height="24" rx="7"/><rect x="25" y="121" width="42" height="24" rx="7"/><rect x="72" y="115" width="42" height="24" rx="7"/><rect x="25" y="150" width="42" height="18" rx="7"/><rect x="72" y="144" width="42" height="24" rx="7"/>
+  </g>
+  <path d="M122 28h11c25 0 39 21 39 46v2c0 25-14 45-39 45h-11z" fill="#f36a24"/>
+  <path d="M122 125h11c25 0 39 16 39 32v2c0 9-6 11-18 11h-32z" fill="#168d79"/>
+  <g fill="#ffbf22"><rect x="27" y="38" width="16" height="14" rx="4"/><rect x="49" y="38" width="16" height="14" rx="4"/><rect x="74" y="32" width="16" height="14" rx="4"/><rect x="96" y="32" width="16" height="14" rx="4"/></g>
 </svg>

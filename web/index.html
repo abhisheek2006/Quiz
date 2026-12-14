@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f5f7">
+  <meta name="theme-color" content="#f7f8fb">
   <meta name="description" content="A quick, friendly precast concrete quiz challenge.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Precast Champion">
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <title>Precast Champion — Quick Quiz</title>
+  <title>Busan Precast — Champion Quiz</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,9 +19,8 @@
   <div id="celebration-layer" aria-hidden="true"></div>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#welcome" aria-label="Precast Champion home">
-        <span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>Precast <b>Champion</b></span>
+      <a class="brand" href="#welcome" aria-label="Busan Precast home">
+        <img class="brand-logo" src="busan-precast-logo.png" alt="Busan Precast">
       </a>
       <div class="top-chip"><span></span> QUICK QUIZ</div>
     </header>
@@ -30,24 +29,33 @@
       <section class="welcome view" id="welcome">
         <div class="welcome-copy">
           <div class="eyebrow"><span class="sparkle">✳</span> THE CONSTRUCTION CHALLENGE</div>
-          <h1>Are you a<br><span>precast champion?</span></h1>
-          <p class="intro-text">Six topic sets. Seven questions each. Your set is picked at random, with questions and answers shuffled every game. How many can you get right?</p>
+          <h1>Let’s See How Much<br>You Know About<br><span>Precast Concrete<br>and Construction</span></h1>
+          <p class="intro-text">Put your construction knowledge to the test.</p>
           <form id="start-form" class="start-form">
-            <label for="player-name">WHAT SHOULD WE CALL YOU? <span>OPTIONAL</span></label>
+            <label for="player-name">WHAT SHOULD WE CALL YOU?</label>
             <div class="start-row">
-              <input id="player-name" maxlength="28" placeholder="Your name" autocomplete="given-name">
+              <input id="player-name" maxlength="28" placeholder="Your name" autocomplete="given-name" required>
               <button class="primary-button" type="submit">Let’s play <span>→</span></button>
             </div>
           </form>
-          <div class="welcome-meta"><span class="meta-icon">◷</span> 50 SECONDS PER QUESTION <i>·</i> 1 OF 6 RANDOM SETS <i>·</i> 7 QUESTIONS</div>
         </div>
-        <div class="welcome-card" aria-label="Seven questions. One random set. A chance to be a champion.">
+        <div class="welcome-card" aria-label="Pinboard collage of Bhusan Precast concrete products and projects.">
           <div class="card-glow"></div>
-          <div class="badge-star">✳</div>
-          <div class="welcome-card-top">YOUR NEXT MINI CHALLENGE</div>
-          <div class="stack-illustration" aria-hidden="true"><div class="stack-piece piece-back"></div><div class="stack-piece piece-middle"></div><div class="stack-piece piece-front"><i></i><i></i><i></i></div><div class="stack-spark">✦</div></div>
-          <div class="welcome-card-bottom"><div><b>07</b><span>questions</span></div><div class="card-separator"></div><div><b>01</b><span>random set</span></div><div class="card-arrow">↗</div></div>
+          <div class="badge-star" aria-hidden="true"><svg class="animated-star" viewBox="0 0 36 36"><g transform="rotate(0 18 18)"><path class="star-ray long-ray" style="--ray-delay:0s" d="M18 18V3"/></g><g transform="rotate(45 18 18)"><path class="star-ray short-ray" style="--ray-delay:.13s" d="M18 18V7"/></g><g transform="rotate(90 18 18)"><path class="star-ray long-ray" style="--ray-delay:.26s" d="M18 18V4"/></g><g transform="rotate(135 18 18)"><path class="star-ray short-ray" style="--ray-delay:.39s" d="M18 18V7.5"/></g><g transform="rotate(180 18 18)"><path class="star-ray long-ray" style="--ray-delay:.52s" d="M18 18V3.5"/></g><g transform="rotate(225 18 18)"><path class="star-ray short-ray" style="--ray-delay:.65s" d="M18 18V7"/></g><g transform="rotate(270 18 18)"><path class="star-ray long-ray" style="--ray-delay:.78s" d="M18 18V4"/></g><g transform="rotate(315 18 18)"><path class="star-ray short-ray" style="--ray-delay:.91s" d="M18 18V7.5"/></g><circle class="star-core" cx="18" cy="18" r="1.8"/><circle class="star-highlight" cx="17.4" cy="17.3" r=".65"/></svg></div>
+          <div class="product-gallery" aria-label="Precast project photo pinboard">
+            <figure class="project-photo photo-boundary"><img src="decorative-boundary-wall.jpg" alt="Decorative precast concrete boundary wall"><div class="glass-brand"><img src="icon.svg" alt=""><span>BUSAN <b>PRECAST</b></span></div><figcaption>BOUNDARY WALL</figcaption></figure>
+            <figure class="project-photo photo-home"><img src="precast-home-project.jpg" alt="House under construction with precast boundary panels"><div class="glass-brand"><img src="icon.svg" alt=""><span>BUSAN <b>PRECAST</b></span></div><figcaption>HOME PROJECT</figcaption></figure>
+            <figure class="project-photo photo-toilet"><img src="precast-toilet-block.jpg" alt="Precast concrete toilet block"><div class="glass-brand"><img src="icon.svg" alt=""><span>BUSAN <b>PRECAST</b></span></div><figcaption>HOUSE BLOCK</figcaption></figure>
+            <figure class="project-photo photo-pavers"><img src="precast-pavers-yard.png" alt="Rows of precast concrete paving products curing in a yard"><div class="glass-brand"><img src="icon.svg" alt=""><span>BUSAN <b>PRECAST</b></span></div><figcaption>PRECAST PAVERS</figcaption></figure>
+            <figure class="project-photo photo-modular"><img src="precast-modular-home.png" alt="Modular precast concrete building under construction"><div class="glass-brand"><img src="icon.svg" alt=""><span>BUSAN <b>PRECAST</b></span></div><figcaption>MODULAR BUILDING</figcaption></figure>
+            <figure class="project-photo photo-house"><img src="precast-house-block.png" alt="Precast concrete house block with a blue roof"><div class="glass-brand"><img src="icon.svg" alt=""><span>BUSAN <b>PRECAST</b></span></div><figcaption>HOUSE BLOCK</figcaption></figure>
+          </div>
         </div>
+        <aside class="sponsor-ad" aria-label="Bhusan Precast featured advertisement">
+          <div class="sponsor-ad-mark"><img class="sponsor-ad-logo" src="busan-precast-logo.png" alt="Bhusan Precast"></div>
+          <div class="sponsor-ad-copy"><span class="sponsor-ad-label">FEATURED · PRECAST SOLUTIONS</span><h2>Build smarter with precast.</h2><p>Explore boundary walls, house blocks, and custom concrete products.</p></div>
+          <a class="sponsor-ad-link" href="https://www.bhusanprecast.com" target="_blank" rel="noopener noreferrer">Explore Bhusan Precast <span>↗</span></a>
+        </aside>
       </section>
 
       <section class="quiz view hidden" id="quiz" aria-live="polite">
@@ -59,17 +67,32 @@
         <div class="quiz-subtitle" id="set-tagline"></div>
         <div class="progress-wrap"><div class="progress-copy"><span>YOUR PROGRESS</span><div class="progress-right"><b><span id="question-current">1</span> <i>of</i> 7</b><div class="timer-pill" id="timer-pill" aria-label="Time remaining"><span class="timer-ring" aria-hidden="true"></span><b><span id="timer">50</span><small>s</small></b></div></div></div><div class="progress-track"><div id="progress-fill"></div></div></div>
         <article class="question-card">
-          <div class="question-label">QUESTION <span id="question-number">01</span></div>
+          <div class="question-label">QUESTION <span id="question-number">01</span><span class="difficulty-tag easy" id="question-difficulty">EASY</span></div>
           <h2 id="question-text"></h2>
           <div class="answer-list" id="answer-list"></div>
           <div class="answer-bottom"><span id="feedback" class="feedback" role="status">Choose your answer</span><button id="next-button" class="next-button" type="button" disabled>Continue <span>→</span></button></div>
         </article>
+        <aside class="sponsor-ad quiz-sponsor-ad" aria-label="Bhusan Precast featured advertisement">
+          <img class="sponsor-ad-logo" src="busan-precast-logo.png" alt="Bhusan Precast">
+          <div class="sponsor-ad-copy"><span class="sponsor-ad-label">FEATURED · PRECAST SOLUTIONS</span><h2>Build smarter with precast.</h2><p>Explore boundary walls, house blocks, and custom concrete products.</p></div>
+          <a class="sponsor-ad-link" href="https://www.bhusanprecast.com" target="_blank" rel="noopener noreferrer">Explore <span>↗</span></a>
+        </aside>
         <p class="quiz-footnote">A little knowledge goes a long way <span>✳</span></p>
       </section>
 
       <section class="result view hidden" id="result">
-        <div class="result-copy"><div class="result-label"><span>✳</span> SET COMPLETE</div><div class="result-face" id="result-face" aria-label="Your score emoji">🙂</div><h1 id="result-title">Nice work.</h1><p id="result-message"></p><p class="record-note" id="record-note"></p><button id="restart-button" class="primary-button" type="button">Play again <span>↻</span></button></div>
-        <div class="score-card"><div class="score-card-top"><div><div class="score-card-label">YOUR SCORE</div><div class="score-big"><span id="score-final">0</span><i>/7</i></div></div><div class="score-medal">✳</div></div><div class="score-rule"></div><div class="score-percent"><span>ACCURACY</span><b id="accuracy">0%</b></div><div class="score-rounds" id="score-rounds"></div><div class="record-heading">RECENT QUALIFYING SCORES <span>5+ RIGHT</span></div><div class="record-list" id="record-list"></div></div>
+        <div class="result-overview">
+          <div class="result-copy"><div class="result-label"><span>✳</span> SET COMPLETE</div><div class="result-face" id="result-face" aria-label="Your score emoji">🙂</div><h1 id="result-title">Nice work.</h1><p id="result-message"></p><p class="record-note" id="record-note"></p><button id="restart-button" class="primary-button" type="button">Play again <span>↻</span></button></div>
+          <div class="score-card"><div class="score-card-top"><div><div class="score-card-label">YOUR SCORE</div><div class="score-big"><span id="score-final">0</span><i>/7</i></div></div><div class="score-medal">✳</div></div><div class="score-rule"></div><div class="score-percent"><span>ACCURACY</span><b id="accuracy">0%</b></div><div class="score-rounds" id="score-rounds"></div></div>
+        </div>
+        <section class="certificate-section hidden" id="certificate-section" aria-label="Your participation certificate">
+          <article class="certificate" id="certificate">
+            <img class="certificate-artwork" src="participation-certificate.png" alt="Bhusan Precast certificate of participation for the Island Tourism Festival 2026">
+            <div class="certificate-overlay certificate-name" id="certificate-name">Participant</div>
+            <div class="certificate-overlay certificate-marks" id="certificate-marks">0 / 7</div>
+            <div class="certificate-overlay certificate-date" id="certificate-date"></div>
+          </article>
+        </section>
       </section>
     </main>
     <footer class="footer"><span>MADE FOR CURIOUS BUILDERS</span><span>YOU’VE GOT THIS <b>✳</b></span></footer>
