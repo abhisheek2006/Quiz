@@ -1,7 +1,6 @@
 const sets = [
   {
     title: "Precast Basics",
-    tagline: "ARE YOU A PRECAST CHAMPION?",
     questions: [
       ["What does the word precast mean?", ["Concrete cast at the construction site", "Concrete cast before reaching the construction site", "Concrete mixed with plastic", "Concrete without cement"], 1],
       ["What are the main ingredients of concrete?", ["Cement, sand, aggregates and water", "Wood, sand and water", "Cement and plastic", "Soil and water"], 0],
@@ -14,7 +13,6 @@ const sets = [
   },
   {
     title: "Construction Knowledge",
-    tagline: "HOW MUCH DO YOU KNOW ABOUT CONSTRUCTION?",
     questions: [
       ["What is the full form of RCC?", ["Ready Concrete Construction", "Reinforced Cement Concrete", "Rapid Cement Compound", "Reinforced Concrete Coating"], 1],
       ["Which material is commonly used to reinforce RCC?", ["Glass", "Wood", "Steel", "Plastic"], 2],
@@ -27,7 +25,6 @@ const sets = [
   },
   {
     title: "Smart Construction Challenge",
-    tagline: "ARE YOU READY TO BUILD SMARTER?",
     questions: [
       ["Which construction method can help reduce on-site construction time?", ["Traditional brickwork only", "Precast construction", "Manual stone cutting", "Unplanned construction"], 1],
       ["What is one benefit of manufacturing precast products in a controlled yard?", ["Better control over production quality", "More weather interruptions", "No need for supervision", "No need for curing"], 0],
@@ -40,7 +37,6 @@ const sets = [
   },
   {
     title: "Precast Products & Applications",
-    tagline: "WHERE CAN PRECAST TAKE YOU?",
     questions: [
       ["Which item is commonly manufactured using precast concrete?", ["RCC manhole cover", "Paper bag", "Mobile phone", "Wool blanket"], 0],
       ["What is a common precast solution for carrying storm water?", ["Concrete drainage channel", "Timber shelf", "Glass panel", "Plastic chair"], 0],
@@ -53,7 +49,6 @@ const sets = [
   },
   {
     title: "Quality & Production",
-    tagline: "GOOD CONCRETE STARTS WITH GOOD PROCESS.",
     questions: [
       ["What helps a precast yard produce consistent components?", ["Controlled production procedures", "Changing ingredients at random", "Skipping measurements", "Using unclean moulds"], 0],
       ["Which method is commonly used to compact fresh concrete in a precast mould?", ["Vibration", "Painting", "Freezing", "Sanding"], 0],
@@ -66,7 +61,6 @@ const sets = [
   },
   {
     title: "Site Safety & Planning",
-    tagline: "PLAN THE LIFT. PROTECT THE CREW.",
     questions: [
       ["What should be confirmed before lifting a precast unit?", ["The lift plan, unit weight, and lifting points", "The paint colour", "The lunch schedule", "The office furniture layout"], 0],
       ["Who should operate lifting equipment on site?", ["A trained and authorized operator", "Any available visitor", "The newest person on site", "No one; the load should be pushed"], 0],
@@ -83,11 +77,19 @@ const letters = ["A", "B", "C", "D"];
 const recordKey = "precast-quiz-qualifying-scores";
 const $ = id => document.getElementById(id);
 
-let setIndex = 0, questionIndex = 0, score = 0, selected = null, locked = false, player = "", answers = [], currentQuestions = [], timerSeconds = 50, timerInterval = null;
+let setIndex = 0, questionIndex = 0, score = 0, correctStreak = 0, selected = null, locked = false, player = "", answers = [], currentQuestions = [], timerSeconds = 50, timerInterval = null;
 
 function stopTimer() {
   if (timerInterval !== null) window.clearInterval(timerInterval);
   timerInterval = null;
+}
+
+function setBotMood(mood) {
+  $("bot-face").dataset.mood = mood;
+}
+
+function setBotStatus(status) {
+  $("bot-status").textContent = status;
 }
 
 function updateTimerDisplay() {
@@ -101,13 +103,17 @@ function expireQuestion() {
   locked = true;
   stopTimer();
   answers[questionIndex] = null;
+  correctStreak = 0;
   const correct = currentQuestions[questionIndex][2];
   $("answer-list").querySelectorAll(".answer-option").forEach((button, i) => {
     button.disabled = true;
     if (i === correct) button.classList.add("correct");
   });
-  $("feedback").textContent = `Time is up. The correct answer is ${letters[correct]}.`;
-  $("feedback").className = "feedback bad";
+  setBotMood("encourage");
+  setBotStatus("TIME’S UP · KEEP GOING");
+  $("feedback").textContent = "Time’s up, but that’s okay! Take a breath and keep going—you’ve got this.";
+  $("feedback").className = "feedback bot-bubble bad";
+  $("floating-bot").classList.add("has-message");
   score = calculateScore();
   $("score-side").textContent = score;
   $("next-button").disabled = false;
@@ -180,10 +186,8 @@ function startGame() {
   }));
   questionIndex = 0;
   score = 0;
+  correctStreak = 0;
   answers = Array(currentQuestions.length).fill(null);
-  $("set-number").textContent = `SET ${setIndex + 1} OF ${sets.length}`;
-  $("set-title").textContent = sets[setIndex].title;
-  $("set-tagline").textContent = sets[setIndex].tagline;
   $("score-side").textContent = "0";
   showView("quiz");
   renderQuestion();
@@ -204,8 +208,11 @@ function renderQuestion() {
   difficultyTag.hidden = difficulty === "HARD";
   $("question-text").textContent = prompt;
   $("progress-fill").style.width = `${questionIndex / 7 * 100}%`;
-  $("feedback").className = "feedback";
-  $("feedback").textContent = "Choose your answer";
+  $("feedback").className = "feedback bot-bubble";
+  $("feedback").textContent = "Pick an answer. I’m cheering for you!";
+  setBotMood("ready");
+  setBotStatus("READY WHEN YOU ARE");
+  $("floating-bot").classList.remove("has-message");
   $("next-button").disabled = true;
   $("next-button").innerHTML = questionIndex === 6 ? 'See my score <span>→</span>' : 'Continue <span>→</span>';
   $("answer-list").innerHTML = choices.map((choice, i) => `<button class="answer-option" type="button" data-choice="${i}"><span class="answer-letter">${letters[i]}</span><span class="answer-text">${choice}</span><span class="answer-check" aria-hidden="true"></span></button>`).join("");
@@ -232,12 +239,26 @@ function choose(choice) {
   });
   score = calculateScore();
   if (choice === correct) {
-    $("feedback").textContent = "That’s right — nice one.";
+    correctStreak++;
+    setBotMood("celebrate");
+    setBotStatus(correctStreak >= 2 ? `🔥 ${correctStreak} IN A ROW!` : "✨ CORRECT ANSWER!");
+    $("feedback").textContent = correctStreak >= 4
+      ? `Amazing! ${correctStreak} correct in a row — unstoppable!`
+      : correctStreak === 3
+        ? "Three in a row! You’re building like a champion!"
+        : correctStreak === 2
+          ? "Two in a row! You’ve got this!"
+          : "That’s right — great job! Keep it going!";
     $("feedback").classList.add("good");
+    if (correctStreak === 4) celebrate();
   } else {
-    $("feedback").textContent = `The correct answer is ${letters[correct]}.`;
+    correctStreak = 0;
+    setBotMood("encourage");
+    setBotStatus("YOU’VE GOT THIS");
+    $("feedback").textContent = "Not quite, and that’s okay! Every try helps you learn. Keep going—you’ve got this.";
     $("feedback").classList.add("bad");
   }
+  $("floating-bot").classList.add("has-message");
   $("score-side").textContent = score;
   $("next-button").disabled = false;
 }
@@ -253,7 +274,6 @@ function finishGame() {
   $("certificate-name").textContent = player || "Quiz Participant";
   $("certificate-marks").textContent = `${score} / 7`;
   $("certificate-date").textContent = certificateDate;
-  $("record-note").hidden = sets[setIndex].title === "Site Safety & Planning";
   const faces = ["😭", "😞", "😟", "😕", "🙂", "😄", "🤩", "🥳"];
   $("result-face").textContent = faces[score];
   $("result-face").setAttribute("aria-label", `${faces[score]} for ${score} correct answers`);
@@ -264,8 +284,7 @@ function finishGame() {
     ? "Better luck next time! Give it another try."
     : score < 3
       ? `${player ? `${player}, you` : "You"} got ${score} out of 7 right. Get 3 or more to earn your certificate.`
-      : `${player ? `${player}, you` : "You"} got ${score} out of 7 right in ${sets[setIndex].title}.`;
-  $("score-rounds").innerHTML = `<div class="score-round"><span>${sets[setIndex].title}</span><b>${score} / 7</b></div>`;
+      : `${player ? `${player}, you` : "You"} got ${score} out of 7 right.`;
 
   let records = [];
   try { records = JSON.parse(localStorage.getItem(recordKey) || "[]"); } catch { records = []; }
@@ -274,12 +293,8 @@ function finishGame() {
     records.unshift({ name: player || "Player", score, total: 7, set: sets[setIndex].title, date: new Date().toLocaleDateString() });
     records = records.slice(0, 20);
     try { localStorage.setItem(recordKey, JSON.stringify(records)); } catch { /* The result still appears if storage is unavailable. */ }
-    $("record-note").textContent = "Your qualifying score has been saved on this device.";
-    $("record-note").classList.add("qualified");
     celebrate();
   } else {
-    $("record-note").textContent = "Get 5 or more right to qualify and join the score list.";
-    $("record-note").classList.remove("qualified");
     clearCelebration();
   }
 }
@@ -290,21 +305,17 @@ function celebrate() {
   clearCelebration();
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const layer = $("celebration-layer");
-  const leftPopper = document.createElement("span");
-  leftPopper.className = "party-popper popper-left";
-  leftPopper.textContent = "🎉";
-  const rightPopper = document.createElement("span");
-  rightPopper.className = "party-popper popper-right";
-  rightPopper.textContent = "🎊";
-  layer.append(leftPopper, rightPopper);
   const colors = ["#f36a24", "#ffbf22", "#233f88", "#168d79", "#ff8d61", "#f9d977"];
-  for (let i = 0; i < 132; i++) {
+  for (let i = 0; i < 280; i++) {
     const piece = document.createElement("i");
     piece.className = "confetti-piece";
-    piece.style.setProperty("--x", `${Math.random() * 100}vw`);
-    piece.style.setProperty("--drift", `${(Math.random() - .5) * 260}px`);
-    piece.style.setProperty("--delay", `${Math.random() * 1.15}s`);
-    piece.style.setProperty("--duration", `${2.8 + Math.random() * 2.8}s`);
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 70 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * .62;
+    piece.style.setProperty("--burst-x", `${Math.cos(angle) * distance}px`);
+    piece.style.setProperty("--burst-y", `${Math.sin(angle) * distance}px`);
+    piece.style.setProperty("--drift", `${(Math.random() - .5) * 130}px`);
+    piece.style.setProperty("--delay", `${Math.random() * .22}s`);
+    piece.style.setProperty("--duration", `${2.2 + Math.random() * 1.1}s`);
     piece.style.setProperty("--piece-color", colors[i % colors.length]);
     piece.style.setProperty("--rotation", `${Math.random() * 700 - 350}deg`);
     piece.classList.toggle("round", i % 5 === 0);

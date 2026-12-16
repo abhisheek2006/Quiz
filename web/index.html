@@ -28,8 +28,7 @@
     <main id="app">
       <section class="welcome view" id="welcome">
         <div class="welcome-copy">
-          <div class="eyebrow"><span class="sparkle">✳</span> THE CONSTRUCTION CHALLENGE</div>
-          <h1>Let’s See How Much<br>You Know About<br><span>Precast Concrete<br>and Construction</span></h1>
+          <h1>Precast Concrete &amp; Construction Champion</h1>
           <p class="intro-text">Put your construction knowledge to the test.</p>
           <form id="start-form" class="start-form">
             <label for="player-name">WHAT SHOULD WE CALL YOU?</label>
@@ -61,29 +60,26 @@
       <section class="quiz view hidden" id="quiz" aria-live="polite">
         <div class="quiz-header">
           <button class="back-button" id="quit-button" type="button" aria-label="Return to start">‹</button>
-          <div class="quiz-heading"><span class="set-kicker" id="set-number">SET 1 OF 6</span><h1 id="set-title">Precast Basics</h1></div>
           <div class="score-pill"><span>★</span> <b id="score-side">0</b><small>/7</small></div>
         </div>
-        <div class="quiz-subtitle" id="set-tagline"></div>
         <div class="progress-wrap"><div class="progress-copy"><span>YOUR PROGRESS</span><div class="progress-right"><b><span id="question-current">1</span> <i>of</i> 7</b><div class="timer-pill" id="timer-pill" aria-label="Time remaining"><span class="timer-ring" aria-hidden="true"></span><b><span id="timer">50</span><small>s</small></b></div></div></div><div class="progress-track"><div id="progress-fill"></div></div></div>
         <article class="question-card">
           <div class="question-label">QUESTION <span id="question-number">01</span><span class="difficulty-tag easy" id="question-difficulty">EASY</span></div>
           <h2 id="question-text"></h2>
           <div class="answer-list" id="answer-list"></div>
-          <div class="answer-bottom"><span id="feedback" class="feedback" role="status">Choose your answer</span><button id="next-button" class="next-button" type="button" disabled>Continue <span>→</span></button></div>
+          <div class="answer-bottom"><button id="next-button" class="next-button" type="button" disabled>Continue <span>→</span></button></div>
         </article>
         <aside class="sponsor-ad quiz-sponsor-ad" aria-label="Bhusan Precast featured advertisement">
           <img class="sponsor-ad-logo" src="busan-precast-logo.png" alt="Bhusan Precast">
           <div class="sponsor-ad-copy"><span class="sponsor-ad-label">FEATURED · PRECAST SOLUTIONS</span><h2>Build smarter with precast.</h2><p>Explore boundary walls, house blocks, and custom concrete products.</p></div>
           <a class="sponsor-ad-link" href="https://www.bhusanprecast.com" target="_blank" rel="noopener noreferrer">Explore <span>↗</span></a>
         </aside>
-        <p class="quiz-footnote">A little knowledge goes a long way <span>✳</span></p>
       </section>
 
       <section class="result view hidden" id="result">
         <div class="result-overview">
-          <div class="result-copy"><div class="result-label"><span>✳</span> SET COMPLETE</div><div class="result-face" id="result-face" aria-label="Your score emoji">🙂</div><h1 id="result-title">Nice work.</h1><p id="result-message"></p><p class="record-note" id="record-note"></p><button id="restart-button" class="primary-button" type="button">Play again <span>↻</span></button></div>
-          <div class="score-card"><div class="score-card-top"><div><div class="score-card-label">YOUR SCORE</div><div class="score-big"><span id="score-final">0</span><i>/7</i></div></div><div class="score-medal">✳</div></div><div class="score-rule"></div><div class="score-percent"><span>ACCURACY</span><b id="accuracy">0%</b></div><div class="score-rounds" id="score-rounds"></div></div>
+          <div class="result-copy"><div class="result-face" id="result-face" aria-label="Your score emoji">🙂</div><h1 id="result-title">Nice work.</h1><p id="result-message"></p><button id="restart-button" class="primary-button" type="button">Play again <span>↻</span></button></div>
+          <div class="score-card"><div class="score-card-top"><div><div class="score-card-label">YOUR SCORE</div><div class="score-big"><span id="score-final">0</span><i>/7</i></div></div><div class="score-medal">✳</div></div><div class="score-rule"></div><div class="score-percent"><span>ACCURACY</span><b id="accuracy">0%</b></div></div>
         </div>
         <section class="certificate-section hidden" id="certificate-section" aria-label="Your participation certificate">
           <article class="certificate" id="certificate">
@@ -97,6 +93,10 @@
     </main>
     <footer class="footer"><span>MADE FOR CURIOUS BUILDERS</span><span>YOU’VE GOT THIS <b>✳</b></span></footer>
   </div>
+  <aside class="floating-bot is-collapsed" id="floating-bot" aria-label="Precast Bot">
+    <div class="floating-bot-head"><span class="bot-face" id="bot-face" data-mood="ready" aria-hidden="true"><img src="precast-bot-avatar.png" alt=""></span></div>
+    <div class="floating-bot-message" role="status" aria-live="polite"><span class="bot-name" id="bot-status">READY WHEN YOU ARE</span><span id="feedback" class="feedback bot-bubble">Pick an answer. I’m cheering for you!</span></div>
+  </aside>
   <script src="app.js"></script>
 </body>
 </html>
