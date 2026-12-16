@@ -268,7 +268,7 @@ function finishGame() {
   score = calculateScore();
   $("score-side").textContent = score;
   showView("result");
-  $("certificate-section").classList.toggle("hidden", score < 3);
+  $("certificate-section").classList.add("hidden");
   const completedAt = new Date();
   const certificateDate = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "long", year: "numeric" }).format(completedAt);
   $("certificate-name").textContent = player || "Quiz Participant";
@@ -338,3 +338,22 @@ $("next-button").addEventListener("click", () => {
 });
 $("restart-button").addEventListener("click", () => { clearCelebration(); showView("welcome"); });
 $("quit-button").addEventListener("click", () => { stopTimer(); showView("welcome"); });
+document.addEventListener("keydown", event => {
+  if (event.key === "F11") {
+    event.preventDefault();
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+    return;
+  }
+  if (event.key !== "F12") return;
+  event.preventDefault();
+  if (!$("result").classList.contains("hidden") && score >= 3) {
+    $("certificate-section").classList.remove("hidden");
+    requestAnimationFrame(() => {
+      const certificate = $("certificate");
+      certificate.scrollIntoView({ behavior: "smooth", block: "center" });
+      certificate.focus({ preventScroll: true });
+    });
+  }
+});
