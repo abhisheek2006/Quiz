@@ -28,13 +28,11 @@
     <main id="app">
       <section class="welcome view" id="welcome">
         <div class="welcome-copy">
-          <h1>Precast Concrete &amp; Construction Champion</h1>
+          <h1 class="welcome-title">Are You a <span>Precast Champion?</span></h1>
           <p class="intro-text">Put your construction knowledge to the test.</p>
           <form id="start-form" class="start-form">
-            <label for="player-name">WHAT SHOULD WE CALL YOU?</label>
             <div class="start-row">
-              <input id="player-name" maxlength="28" placeholder="Your name" autocomplete="given-name" required>
-              <button class="primary-button" type="submit">Let’s play <span>→</span></button>
+              <button class="primary-button play-button" type="submit">Let’s Play <span aria-hidden="true">→</span></button>
             </div>
           </form>
         </div>
@@ -50,11 +48,6 @@
             <figure class="project-photo photo-house"><img src="precast-house-block.png" alt="Precast concrete house block with a blue roof"><div class="glass-brand"><img src="icon.svg" alt=""><span>BUSAN <b>PRECAST</b></span></div><figcaption>HOUSE BLOCK</figcaption></figure>
           </div>
         </div>
-        <aside class="sponsor-ad" aria-label="Bhusan Precast featured advertisement">
-          <div class="sponsor-ad-mark"><img class="sponsor-ad-logo" src="busan-precast-logo.png" alt="Bhusan Precast"></div>
-          <div class="sponsor-ad-copy"><span class="sponsor-ad-label">FEATURED · PRECAST SOLUTIONS</span><h2>Build smarter with precast.</h2><p>Explore boundary walls, house blocks, and custom concrete products.</p></div>
-          <a class="sponsor-ad-link" href="https://www.bhusanprecast.com" target="_blank" rel="noopener noreferrer">Explore Bhusan Precast <span>↗</span></a>
-        </aside>
       </section>
 
       <section class="quiz view hidden" id="quiz" aria-live="polite">
@@ -69,11 +62,6 @@
           <div class="answer-list" id="answer-list"></div>
           <div class="answer-bottom"><button id="next-button" class="next-button" type="button" disabled>Continue <span>→</span></button></div>
         </article>
-        <aside class="sponsor-ad quiz-sponsor-ad" aria-label="Bhusan Precast featured advertisement">
-          <img class="sponsor-ad-logo" src="busan-precast-logo.png" alt="Bhusan Precast">
-          <div class="sponsor-ad-copy"><span class="sponsor-ad-label">FEATURED · PRECAST SOLUTIONS</span><h2>Build smarter with precast.</h2><p>Explore boundary walls, house blocks, and custom concrete products.</p></div>
-          <a class="sponsor-ad-link" href="https://www.bhusanprecast.com" target="_blank" rel="noopener noreferrer">Explore <span>↗</span></a>
-        </aside>
       </section>
 
       <section class="result view hidden" id="result">

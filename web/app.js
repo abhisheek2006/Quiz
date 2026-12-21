@@ -77,7 +77,7 @@ const letters = ["A", "B", "C", "D"];
 const recordKey = "precast-quiz-qualifying-scores";
 const $ = id => document.getElementById(id);
 
-let setIndex = 0, questionIndex = 0, score = 0, correctStreak = 0, selected = null, locked = false, player = "", answers = [], currentQuestions = [], timerSeconds = 50, timerInterval = null;
+let setIndex = 0, questionIndex = 0, score = 0, correctStreak = 0, selected = null, locked = false, answers = [], currentQuestions = [], timerSeconds = 50, timerInterval = null;
 
 function stopTimer() {
   if (timerInterval !== null) window.clearInterval(timerInterval);
@@ -271,7 +271,7 @@ function finishGame() {
   $("certificate-section").classList.add("hidden");
   const completedAt = new Date();
   const certificateDate = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "long", year: "numeric" }).format(completedAt);
-  $("certificate-name").textContent = player || "Quiz Participant";
+  $("certificate-name").textContent = "Quiz Participant";
   $("certificate-marks").textContent = `${score} / 7`;
   $("certificate-date").textContent = certificateDate;
   const faces = ["😭", "😞", "😟", "😕", "🙂", "😄", "🤩", "🥳"];
@@ -283,14 +283,14 @@ function finishGame() {
   $("result-message").textContent = score === 0
     ? "Better luck next time! Give it another try."
     : score < 3
-      ? `${player ? `${player}, you` : "You"} got ${score} out of 7 right. Get 3 or more to earn your certificate.`
-      : `${player ? `${player}, you` : "You"} got ${score} out of 7 right.`;
+      ? `You got ${score} out of 7 right. Get 3 or more to earn your certificate.`
+      : `You got ${score} out of 7 right.`;
 
   let records = [];
   try { records = JSON.parse(localStorage.getItem(recordKey) || "[]"); } catch { records = []; }
   records = records.filter(record => record.total === 7 && record.score >= 5);
   if (score >= 5) {
-    records.unshift({ name: player || "Player", score, total: 7, set: sets[setIndex].title, date: new Date().toLocaleDateString() });
+    records.unshift({ name: "Player", score, total: 7, set: sets[setIndex].title, date: new Date().toLocaleDateString() });
     records = records.slice(0, 20);
     try { localStorage.setItem(recordKey, JSON.stringify(records)); } catch { /* The result still appears if storage is unavailable. */ }
     celebrate();
@@ -328,7 +328,6 @@ function celebrate() {
 
 $("start-form").addEventListener("submit", event => {
   event.preventDefault();
-  player = $("player-name").value.trim();
   startGame();
 });
 initializePhotoShuffle();
