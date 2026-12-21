@@ -134,3 +134,7 @@ body.quiz-active .quiz{padding-bottom:32px}
 @media(max-width:1100px){.floating-bot{bottom:calc(16px + env(safe-area-inset-bottom))}}
 @media(max-width:760px){body.quiz-active .quiz{padding-bottom:90px}.welcome .welcome-title{font-size:clamp(40px,10vw,58px)}}
 @media(prefers-reduced-motion:reduce){.play-button::before,.play-button::after,.play-button span{animation:none;transition:none}}
+.score-card{position:relative;overflow:hidden}
+.score-sparkle-shower{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.score-sparkle{position:absolute;top:-14px;left:var(--sparkle-x);width:var(--sparkle-size);height:var(--sparkle-size);background:var(--sparkle-color);clip-path:polygon(50% 0,61% 37%,100% 50%,61% 63%,50% 100%,39% 63%,0 50%,39% 37%);opacity:0;animation:score-sparkle-fall var(--sparkle-duration) var(--sparkle-delay) ease-in infinite}
+@keyframes score-sparkle-fall{0%{opacity:0;transform:translate3d(0,0,0) scale(.3) rotate(0)}12%{opacity:1;transform:translate3d(0,15px,0) scale(1) rotate(35deg)}38%{opacity:.55;transform:translate3d(var(--sparkle-drift),40px,0) scale(.55) rotate(95deg)}62%{opacity:1;transform:translate3d(0,70px,0) scale(1) rotate(160deg)}100%{opacity:0;transform:translate3d(var(--sparkle-drift),240px,0) scale(.4) rotate(240deg)}}

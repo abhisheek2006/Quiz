@@ -293,15 +293,42 @@ function finishGame() {
     records.unshift({ name: "Player", score, total: 7, set: sets[setIndex].title, date: new Date().toLocaleDateString() });
     records = records.slice(0, 20);
     try { localStorage.setItem(recordKey, JSON.stringify(records)); } catch { /* The result still appears if storage is unavailable. */ }
-    celebrate();
+    celebrate(true);
   } else {
     clearCelebration();
   }
 }
 
-function clearCelebration() { $("celebration-layer").replaceChildren(); }
+let celebrationTimers = [];
 
-function celebrate() {
+function clearCelebration() {
+  celebrationTimers.forEach(timer => window.clearTimeout(timer));
+  celebrationTimers = [];
+  $("celebration-layer").replaceChildren();
+  document.querySelectorAll(".score-sparkle-shower").forEach(shower => shower.remove());
+}
+
+function showerScoreCard() {
+  const card = document.querySelector(".score-card");
+  const shower = document.createElement("div");
+  shower.className = "score-sparkle-shower";
+  shower.setAttribute("aria-hidden", "true");
+  const colors = ["#ffbf22", "#f36a24", "#fff2b3", "#7899eb", "#ffffff"];
+  for (let i = 0; i < 120; i++) {
+    const sparkle = document.createElement("i");
+    sparkle.className = "score-sparkle";
+    sparkle.style.setProperty("--sparkle-x", `${Math.random() * 100}%`);
+    sparkle.style.setProperty("--sparkle-size", `${5 + Math.random() * 8}px`);
+    sparkle.style.setProperty("--sparkle-color", colors[i % colors.length]);
+    sparkle.style.setProperty("--sparkle-delay", `${Math.random() * .9}s`);
+    sparkle.style.setProperty("--sparkle-duration", `${1.5 + Math.random() * 1.2}s`);
+    sparkle.style.setProperty("--sparkle-drift", `${(Math.random() - .5) * 48}px`);
+    shower.append(sparkle);
+  }
+  card.append(shower);
+}
+
+function celebrate(scoreboard = false) {
   clearCelebration();
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const layer = $("celebration-layer");
@@ -323,7 +350,14 @@ function celebrate() {
     piece.classList.toggle("diamond", i % 7 === 0);
     layer.append(piece);
   }
-  window.setTimeout(clearCelebration, 5500);
+  if (scoreboard) {
+    celebrationTimers.push(window.setTimeout(() => {
+      layer.replaceChildren();
+      showerScoreCard();
+    }, 3600));
+  } else {
+    celebrationTimers.push(window.setTimeout(clearCelebration, 3800));
+  }
 }
 
 $("start-form").addEventListener("submit", event => {
