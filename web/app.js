@@ -77,19 +77,28 @@ const letters = ["A", "B", "C", "D"];
 const recordKey = "precast-quiz-qualifying-scores";
 const $ = id => document.getElementById(id);
 
-let setIndex = 0, questionIndex = 0, score = 0, correctStreak = 0, selected = null, locked = false, answers = [], currentQuestions = [], timerSeconds = 50, timerInterval = null;
+let setIndex = 0, questionIndex = 0, score = 0, correctStreak = 0, selected = null, locked = false, answers = [], currentQuestions = [], timerSeconds = 50, timerInterval = null, advanceTimer = null;
 
 function stopTimer() {
   if (timerInterval !== null) window.clearInterval(timerInterval);
   timerInterval = null;
 }
 
-function setBotMood(mood) {
-  $("bot-face").dataset.mood = mood;
+function stopAutoAdvance() {
+  window.clearTimeout(advanceTimer);
+  advanceTimer = null;
 }
 
-function setBotStatus(status) {
-  $("bot-status").textContent = status;
+function advanceQuestion() {
+  if (!locked || $("quiz").classList.contains("hidden")) return;
+  stopAutoAdvance();
+  if (questionIndex === currentQuestions.length - 1) finishGame();
+  else { questionIndex++; renderQuestion(); }
+}
+
+function scheduleAutoAdvance() {
+  stopAutoAdvance();
+  advanceTimer = window.setTimeout(advanceQuestion, 5000);
 }
 
 function updateTimerDisplay() {
@@ -109,17 +118,14 @@ function expireQuestion() {
     button.disabled = true;
     if (i === correct) button.classList.add("correct");
   });
-  setBotMood("encourage");
-  setBotStatus("TIME’S UP · KEEP GOING");
-  $("feedback").textContent = "Time’s up, but that’s okay! Take a breath and keep going—you’ve got this.";
-  $("feedback").className = "feedback bot-bubble bad";
-  $("floating-bot").classList.add("has-message");
   score = calculateScore();
   $("score-side").textContent = score;
   $("next-button").disabled = false;
+  scheduleAutoAdvance();
 }
 
 function showView(id) {
+  if (id !== "quiz") stopAutoAdvance();
   document.querySelectorAll(".view").forEach(view => view.classList.add("hidden"));
   $(id).classList.remove("hidden");
   document.body.classList.toggle("quiz-active", id === "quiz");
@@ -179,10 +185,9 @@ function initializePhotoShuffle() {
 function startGame() {
   stopTimer();
   setIndex = Math.floor(Math.random() * sets.length);
-  currentQuestions = shuffle(sets[setIndex].questions.map(([prompt, options, answer], originalIndex) => {
+  currentQuestions = shuffle(sets[setIndex].questions.map(([prompt, options, answer]) => {
     const choices = shuffle(options.map((text, originalIndex) => ({ text, correct: originalIndex === answer })));
-    const difficulty = originalIndex < 5 ? "EASY" : originalIndex === 5 ? "MEDIUM" : "HARD";
-    return [prompt, choices.map(choice => choice.text), choices.findIndex(choice => choice.correct), difficulty];
+    return [prompt, choices.map(choice => choice.text), choices.findIndex(choice => choice.correct)];
   }));
   questionIndex = 0;
   score = 0;
@@ -195,24 +200,16 @@ function startGame() {
 
 function renderQuestion() {
   stopTimer();
+  stopAutoAdvance();
   selected = null;
   locked = false;
   timerSeconds = 50;
   updateTimerDisplay();
-  const [prompt, choices, , difficulty] = currentQuestions[questionIndex];
+  const [prompt, choices] = currentQuestions[questionIndex];
   $("question-current").textContent = questionIndex + 1;
   $("question-number").textContent = String(questionIndex + 1).padStart(2, "0");
-  const difficultyTag = $("question-difficulty");
-  difficultyTag.textContent = difficulty;
-  difficultyTag.className = `difficulty-tag ${difficulty.toLowerCase()}`;
-  difficultyTag.hidden = difficulty === "HARD";
   $("question-text").textContent = prompt;
   $("progress-fill").style.width = `${questionIndex / 7 * 100}%`;
-  $("feedback").className = "feedback bot-bubble";
-  $("feedback").textContent = "Pick an answer. I’m cheering for you!";
-  setBotMood("ready");
-  setBotStatus("READY WHEN YOU ARE");
-  $("floating-bot").classList.remove("has-message");
   $("next-button").disabled = true;
   $("next-button").innerHTML = questionIndex === 6 ? 'See my score <span>→</span>' : 'Continue <span>→</span>';
   $("answer-list").innerHTML = choices.map((choice, i) => `<button class="answer-option" type="button" data-choice="${i}"><span class="answer-letter">${letters[i]}</span><span class="answer-text">${choice}</span><span class="answer-check" aria-hidden="true"></span></button>`).join("");
@@ -240,27 +237,13 @@ function choose(choice) {
   score = calculateScore();
   if (choice === correct) {
     correctStreak++;
-    setBotMood("celebrate");
-    setBotStatus(correctStreak >= 2 ? `🔥 ${correctStreak} IN A ROW!` : "✨ CORRECT ANSWER!");
-    $("feedback").textContent = correctStreak >= 4
-      ? `Amazing! ${correctStreak} correct in a row — unstoppable!`
-      : correctStreak === 3
-        ? "Three in a row! You’re building like a champion!"
-        : correctStreak === 2
-          ? "Two in a row! You’ve got this!"
-          : "That’s right — great job! Keep it going!";
-    $("feedback").classList.add("good");
     if (correctStreak === 4) celebrate();
   } else {
     correctStreak = 0;
-    setBotMood("encourage");
-    setBotStatus("YOU’VE GOT THIS");
-    $("feedback").textContent = "Not quite, and that’s okay! Every try helps you learn. Keep going—you’ve got this.";
-    $("feedback").classList.add("bad");
   }
-  $("floating-bot").classList.add("has-message");
   $("score-side").textContent = score;
   $("next-button").disabled = false;
+  scheduleAutoAdvance();
 }
 
 function finishGame() {
@@ -365,10 +348,7 @@ $("start-form").addEventListener("submit", event => {
   startGame();
 });
 initializePhotoShuffle();
-$("next-button").addEventListener("click", () => {
-  if (questionIndex === 6) finishGame();
-  else { questionIndex++; renderQuestion(); }
-});
+$("next-button").addEventListener("click", advanceQuestion);
 $("restart-button").addEventListener("click", () => { clearCelebration(); showView("welcome"); });
 $("quit-button").addEventListener("click", () => { stopTimer(); showView("welcome"); });
 document.addEventListener("keydown", event => {
